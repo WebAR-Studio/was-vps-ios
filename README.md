@@ -24,7 +24,8 @@ Clone this repository and integrate the source files into your project. Add the 
 
 ## Examples
 
-Example implementations can be found in the repository demonstrating VPS service integration.
+See `examples/WASVPSExampleApp` for a SwiftUI app. Before you run it, set `apiKey` at the top of
+`ContentView.swift` to your AR Clip project API key.
 
 ## Usage
 
@@ -66,7 +67,7 @@ import ARKit
 class Example: UIViewController, ARSCNViewDelegate {
     var arview: ARSCNView!
     var configuration: ARWorldTrackingConfiguration!
-    var vps: VPSService?
+    var vps: VPS?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -191,7 +192,7 @@ struct ContentView: View {
 
 class ViewModel: NSObject, ObservableObject, ARSCNViewDelegate, VPSServiceDelegate {
     
-    var vps: VPSService?
+    var vps: VPS?
     func initVPS(session: ARSession) {
         // Initialize VPS with required API key
         VPSBuilder.initializeVPS(
