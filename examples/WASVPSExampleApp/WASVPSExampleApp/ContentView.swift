@@ -3,6 +3,9 @@ import ARKit
 import SceneKit
 import WASVPS
 
+/// Put your AR Clip project API key here before you run the example.
+private let apiKey = "YOUR_PROJECT_API_KEY"
+
 struct ContentView: View {
     @StateObject private var vpsManager = VPSManager()
 
@@ -149,7 +152,6 @@ class VPSManager: ObservableObject {
         
         print("🚀 Starting VPS with real configuration...")
         print("📍 Location ID: marial")
-        print("🔑 API Key: 52f80541de1715ba47f43522d648d0800c6e514d8b5e91b9b6e13ef9e1348cb8")
         
         updateLastTime()
         
@@ -201,7 +203,7 @@ class VPSManager: ObservableObject {
         
         VPSBuilder.initializeVPS(
             arSession: arSession,
-            apiKey: "52f80541de1715ba47f43522d648d0800c6e514d8b5e91b9b6e13ef9e1348cb8",
+            apiKey: apiKey,
             locationIds: ["mariel"],
             gpsUsage: false,
             delegate: self
